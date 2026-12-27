@@ -70,8 +70,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
   invitation: {
     coverSubtitle: 'You Are Cordially Invited',
     openButtonLabel: 'OPEN INVITATION',
-    introLine:
-      'With Joy In My Heart, I Cordially Invite You To Celebrate My Wedding',
+    introLine: 'I Cordially Invite You To My Wedding',
     celebrationMessage: 'Today We Celebrate Love',
     footerBlessing: 'With Love & Blessings',
   },
@@ -108,6 +107,6 @@ export const WEDDING_CONFIG: WeddingConfig = {
     title: 'Jebin Weds Shada | Wedding Invitation',
     publicUrl: '',
     messageTemplate: (url: string) =>
-      `I'm Jebin, and I warmly invite you to celebrate my wedding with Shada on Sunday, 10 January 2027 at 4:30 PM at Deluxe Convention Center, Pathapiriyam, Edavanna.\n\nYour presence and prayers will mean the world to us!\n\n${url}`,
+      `I warmly invite you to my wedding with Shada on Sunday, 10 January 2027 at 4:30 PM at Deluxe Convention Center, Pathapiriyam, Edavanna.\n\n${url}`,
   },
 };
