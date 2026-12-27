@@ -4,6 +4,7 @@ import { MainWeddingInvitation } from './components/MainWeddingInvitation';
 import { WeddingCountdown } from './components/WeddingCountdown';
 import { WeddingVenue } from './components/WeddingVenue';
 import { CalendarActions } from './components/CalendarActions';
+import { WhatsAppShare } from './components/WhatsAppShare';
 import { BackgroundMusicPlayer } from './components/BackgroundMusicPlayer';
 import { FloralDivider } from './components/FloralDivider';
 import { WeddingFooter } from './components/WeddingFooter';
@@ -72,6 +73,9 @@ export function App() {
 
         <FloralDivider />
         <CalendarActions />
+
+        <FloralDivider />
+        <WhatsAppShare />
 
         <WeddingFooter />
       </main>

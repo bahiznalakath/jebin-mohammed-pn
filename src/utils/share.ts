@@ -15,6 +15,22 @@ export function buildWhatsAppShareUrl(url: string = getInvitationUrl()): string 
   return `https://wa.me/?text=${encodeURIComponent(message)}`;
 }
 
+export function buildFacebookShareUrl(url: string = getInvitationUrl()): string {
+  return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+}
+
+export async function copyInvitationLink(url: string = getInvitationUrl()): Promise<boolean> {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(url);
+      return true;
+    }
+  } catch {
+    // Fallback below
+  }
+  return false;
+}
+
 export async function shareInvitation(): Promise<'native' | 'whatsapp'> {
   const url = getInvitationUrl();
   const text = WEDDING_CONFIG.sharing.messageTemplate(url);
@@ -28,11 +44,9 @@ export async function shareInvitation(): Promise<'native' | 'whatsapp'> {
       });
       return 'native';
     } catch (err) {
-      // If the user explicitly cancelled the native share sheet, do not force-open WhatsApp
       if (err instanceof DOMException && err.name === 'AbortError') {
         return 'native';
       }
-      // Otherwise fall back to WhatsApp share URL
     }
   }
 
