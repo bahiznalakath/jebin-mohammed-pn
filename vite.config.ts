@@ -7,7 +7,11 @@ export default defineConfig(({ mode }) => {
   const vercelProdUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : '';
-  const siteUrl = (env.VITE_SITE_URL || vercelProdUrl || '').replace(/\/+$/, '');
+  const siteUrl = (
+    env.VITE_SITE_URL ||
+    'https://jebin-weds-shada.vercel.app' ||
+    vercelProdUrl
+  ).replace(/\/+$/, '');
 
   return {
     plugins: [

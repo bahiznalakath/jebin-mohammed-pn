@@ -71,7 +71,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
     coverSubtitle: 'You Are Cordially Invited',
     openButtonLabel: 'OPEN INVITATION',
     introLine:
-      'We Cordially Invite You To Share In The Joy Of The Wedding Of Our Beloved Son',
+      'With Joy In My Heart, I Cordially Invite You To Celebrate My Wedding',
     celebrationMessage: 'Today We Celebrate Love',
     footerBlessing: 'With Love & Blessings',
   },
@@ -89,7 +89,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
     displayTime: '4:30 PM',
     calendarTitle: 'Wedding of Jebin & Shada',
     calendarDescription:
-      'We cordially invite you to share in the joy of the wedding of Jebin Mohammed pn (S/O Majeed Pananilath & Jaseena Vettekodan) & Shada Mariyam p (D/O Firose Paramban & Haseena Paduppan) at Deluxe Convention Center, Pathapiriyam, Edavanna, Kerala, India.',
+      'I warmly invite you to celebrate my wedding with Shada Mariyam p on Sunday, 10 January 2027 at 4:30 PM at Deluxe Convention Center, Pathapiriyam, Edavanna, Kerala, India.',
   },
   venue: {
     name: 'Deluxe Convention Center',
@@ -105,9 +105,9 @@ export const WEDDING_CONFIG: WeddingConfig = {
     ogImage: '/og-invitation.jpg',
   },
   sharing: {
-    title: 'Jebin & Shada | Wedding Invitation',
+    title: 'Jebin Weds Shada | Wedding Invitation',
     publicUrl: '',
     messageTemplate: (url: string) =>
-      `You are warmly invited to celebrate the wedding of Jebin & Shada. Join us on 10 January 2027 at 4:30 PM at Deluxe Convention Center, Edavanna.\n\nWe look forward to celebrating this special day with you!\n\n${url}`,
+      `I'm Jebin, and I warmly invite you to celebrate my wedding with Shada on Sunday, 10 January 2027 at 4:30 PM at Deluxe Convention Center, Pathapiriyam, Edavanna.\n\nYour presence and prayers will mean the world to us!\n\n${url}`,
   },
 };
