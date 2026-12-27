@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
           if (!siteUrl) return html;
           const ogUrlTag = `\n    <meta property="og:url" content="${siteUrl}/" />\n    <link rel="canonical" href="${siteUrl}/" />`;
           return html
-            .replace(/content="\/og-invitation\.jpg"/g, `content="${siteUrl}/og-invitation.jpg"`)
+            .replace(/content="\/og-preview\.jpg"/g, `content="${siteUrl}/og-preview.jpg"`)
             .replace('</head>', `${ogUrlTag}\n  </head>`);
         },
       },

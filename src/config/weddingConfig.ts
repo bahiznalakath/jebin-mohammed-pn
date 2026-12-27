@@ -102,7 +102,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
   media: {
     audioSrc: '/audio/wedding-melody.wav',
     audioTitle: 'Wedding Instrumental',
-    ogImage: '/og-invitation.jpg',
+    ogImage: '/og-preview.jpg',
   },
   sharing: {
     title: 'Jebin Weds Shada | Wedding Invitation',
