@@ -4,7 +4,10 @@ import { defineConfig, loadEnv } from 'vite';
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const siteUrl = (env.VITE_SITE_URL || '').replace(/\/+$/, '');
+  const vercelProdUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : '';
+  const siteUrl = (env.VITE_SITE_URL || vercelProdUrl || '').replace(/\/+$/, '');
 
   return {
     plugins: [
