@@ -256,7 +256,7 @@
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  padding: max(20px, env(safe-area-inset-top)) 16px calc(88px + env(safe-area-inset-bottom));
+  padding: max(20px, env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));
 }
 
 .main-content.is-entering {

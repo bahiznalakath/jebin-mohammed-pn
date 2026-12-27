@@ -88,7 +88,7 @@ export const WEDDING_CONFIG: WeddingConfig = {
     displayTime: '4:30 PM',
     calendarTitle: 'Wedding of Jebin & Shada',
     calendarDescription:
-      'I warmly invite you to celebrate my wedding with Shada Mariyam p on Sunday, 10 January 2027 at 4:30 PM at Deluxe Convention Center, Pathapiriyam, Edavanna, Kerala, India.',
+      'I warmly invite you to my wedding on Sunday, 10 January 2027 at 4:30 PM at Deluxe Convention Center, Pathapiriyam, Edavanna, Kerala, India.',
   },
   venue: {
     name: 'Deluxe Convention Center',
@@ -107,6 +107,6 @@ export const WEDDING_CONFIG: WeddingConfig = {
     title: 'Jebin Weds Shada | Wedding Invitation',
     publicUrl: '',
     messageTemplate: (url: string) =>
-      `I warmly invite you to my wedding with Shada on Sunday, 10 January 2027 at 4:30 PM at Deluxe Convention Center, Pathapiriyam, Edavanna.\n\n${url}`,
+      `I warmly invite you to my wedding on Sunday, 10 January 2027 at 4:30 PM at Deluxe Convention Center, Pathapiriyam, Edavanna.\n\n${url}`,
   },
 };
