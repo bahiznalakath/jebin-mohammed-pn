@@ -1,0 +1,167 @@
+:root {
+  /* Palette derived from the reference invitation artwork */
+  --bg-ivory: #FAF7F2;
+  --bg-paper: #F6F1EA;
+  --bg-card: #FCF9F5;
+  --wash-blush: rgba(232, 206, 200, 0.38);
+  --wash-champagne: rgba(226, 204, 184, 0.34);
+  --wash-sage: rgba(214, 220, 212, 0.32);
+
+  --ink-primary: #3E2723;
+  --ink-secondary: #5A4036;
+  --ink-muted: #7B6056;
+  --ink-subtle: #9A8177;
+
+  --floral-mauve: #8C6F73;
+  --floral-blush: #E8CEC8;
+  --floral-cream: #FDF8F5;
+  --floral-brown: #6F4E42;
+  --border-hairline: rgba(111, 78, 66, 0.24);
+  --border-soft: rgba(140, 111, 115, 0.2);
+
+  --shadow-card: 0 18px 48px -18px rgba(62, 39, 35, 0.16),
+    0 4px 14px -4px rgba(62, 39, 35, 0.06);
+  --shadow-envelope: 0 24px 60px -16px rgba(62, 39, 35, 0.22);
+  --shadow-button: 0 8px 22px -6px rgba(62, 39, 35, 0.25);
+
+  --font-script: 'Great Vibes', 'Brush Script MT', cursive;
+  --font-serif-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-serif-body: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+  --radius-card: 18px;
+  --radius-pill: 9999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-ivory);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  font-family: var(--font-serif-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Handmade paper texture + subtle watercolor washes */
+.paper-canvas {
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--bg-ivory);
+  background-image:
+    radial-gradient(circle at 86% 14%, var(--wash-champagne) 0%, transparent 45%),
+    radial-gradient(circle at 12% 38%, var(--wash-sage) 0%, transparent 42%),
+    radial-gradient(circle at 88% 72%, var(--wash-blush) 0%, transparent 45%),
+    radial-gradient(circle at 18% 88%, var(--wash-champagne) 0%, transparent 40%);
+  overflow-x: hidden;
+}
+
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+/* Scroll reveal utility */
+.reveal-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating petals animation */
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 30px), 108vh, 0) rotate(var(--rot, 240deg));
+    opacity: 0;
+  }
+}
+
+.petal-particle {
+  position: fixed;
+  top: -8vh;
+  pointer-events: none;
+  z-index: 2;
+  animation: floatPetal var(--dur, 16s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Music equalizer bars */
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 0.9s ease-in-out infinite;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .petal-particle,
+  .eq-bar {
+    animation: none !important;
+  }
+  .reveal-section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus visible accessibility */
+:focus-visible {
+  outline: 2px solid var(--floral-mauve);
+  outline-offset: 3px;
+}
